@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quadrilaterals – Prep 1 Unit 3 Lesson 5</title>
+<meta name="claude:search" content="Interactive Grade 7 (Prep 1) maths lesson in English on quadrilaterals. Students drag a quadrilateral to light up its vertices, sides and diagonals, split it into two triangles and tear off its corners to see that the angles add up to 360 degrees, shear a parallelogram to discover its sides, angles and diagonals, spin it half a turn and solve for unknown angles step by step. Six challenges with stars and their teacher's animated avatar follow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0b1420);--card:light-dark(#fff,#13202f);--ink:light-dark(#13202e,#e9f0f7);--mut:light-dark(#5b6b7b,#9fb0c1);--line:light-dark(#d6e2ec,#2a3d52);--soft:light-dark(#eef5fb,#182a3d);--o:light-dark(#d97a00,#f5a623);--w:light-dark(#1f6fd6,#5aa7ff);--ex:light-dark(#d1335b,#ff6b8e);--me:light-dark(#7b3fc4,#c08cff);--x:light-dark(#0f8a7a,#3fd1bd);--ok:#1e9e55;--bad:#d64545;--pri:#5b3fd1;--b:#e8a317}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:960px;margin:auto;padding:0 16px}
+header{background:linear-gradient(135deg,#1e9e55,#2f80ed);color:#fff;padding:26px 0 30px;border-radius:0 0 28px 28px}
+h1{margin:0;font-size:clamp(28px,6vw,44px);line-height:1.1;font-weight:900}
+header p{margin:8px 0 0;max-width:60ch;opacity:.92}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.pill{background:#fff2;border-radius:99px;padding:6px 14px;font-weight:700}
+.steps{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px}
+.track{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s}
+.dots{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 2px}
+.dots button{flex:none;width:44px;height:44px;border-radius:50%;padding:0;background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:900}
+.dots button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.dots button.cur{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 30%,transparent)}
+.dots button:disabled{opacity:.45}
+section{display:none;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,4vw,28px);box-shadow:0 10px 30px rgb(20 40 80/.08)}
+section.cur{display:block}
+@media(prefers-reduced-motion:no-preference){section.cur{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
+h2{margin:0 0 4px;font-size:clamp(22px,4.5vw,30px);font-weight:900}
+.lead{margin:0 0 14px;color:var(--mut)}
+.stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}}
+svg.board{width:100%;height:auto;background:var(--soft);border-radius:18px;touch-action:none;user-select:none;color:var(--ink)}
+.h{cursor:grab}
+.eq{font-size:clamp(22px,5vw,30px);font-weight:900;text-align:center;background:var(--soft);border-radius:16px;padding:12px;margin:0 0 12px}
+.co{color:var(--o)}.cw{color:var(--w)}.ex{color:var(--ex)}.me{color:var(--me)}.cx{color:var(--x)}
+.facts div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:6px 2px}
+.facts div b{text-align:right}
+.tip{background:color-mix(in srgb,var(--pri) 10%,var(--card));border-left:5px solid var(--pri);border-radius:10px;padding:10px 14px;margin:12px 0}
+button{font:inherit;font-weight:700;min-height:44px;padding:6px 18px;border-radius:12px;border:0;background:var(--pri);color:#fff;cursor:pointer}
+button.alt{background:var(--soft);color:var(--ink);border:2px solid var(--line)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=range]{width:100%;accent-color:var(--pri)}
+.sl{display:grid;grid-template-columns:4.6em minmax(0,1fr) 2em;gap:8px;align-items:center;font-weight:900}
+.verdict{font-size:20px;font-weight:900;text-align:center;border-radius:14px;padding:10px;margin-top:10px}
+.q{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.q input{font:inherit;width:6em;padding:8px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-align:center}
+.q input.ok,.mc button.ok{border-color:var(--ok)}.q input.bad,.mc button.bad{border-color:var(--bad)}
+.mc{display:flex;gap:8px;flex-wrap:wrap}
+.mc button{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.mc button.ok{background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.fb{font-weight:900}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.15;margin:0 3px;font-weight:900}
+.fr i{font-style:normal;padding:0 5px}.fr i:first-child{border-bottom:2px solid currentColor}
+.tw{flex:1 1 100%;overflow-x:auto}
+.rt{border-collapse:collapse;margin:4px auto}
+.rt th,.rt td{border:2px solid var(--line);padding:6px 8px;text-align:center;font-weight:900;white-space:nowrap}
+.rt th{text-align:left;font-weight:700;color:var(--mut)}
+.rt .k{border:0;color:var(--mut);font-size:14px;padding:0 4px}
+.rt td.hl{background:color-mix(in srgb,var(--pri) 14%,transparent)}
+.rt td.off{opacity:.25}
+.q .rt input{width:3.4em;padding:6px 2px}
+@media(max-width:480px){.rt th,.rt td{padding:4px 5px}.q .rt input{width:2.8em}}
+ol.sol{margin:8px 0;padding-left:1.4em}
+ol.sol li{margin:6px 0;padding:8px 10px;background:var(--soft);border-radius:12px}
+ol.sol li small{display:block;color:var(--mut);font-weight:700}
+.big{font-size:clamp(22px,5vw,30px);font-weight:900}
+.buddy{display:flex;align-items:flex-end;gap:10px;margin-top:14px}
+.av{position:relative;flex:none;width:clamp(96px,24vw,120px);height:clamp(150px,36vw,190px)}
+.av::before{content:"";position:absolute;left:4%;right:4%;bottom:0;height:72%;border-radius:50% 50% 18px 18px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--b) 45%,var(--card)),color-mix(in srgb,var(--pri) 22%,var(--card)) 70%)}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px rgb(0 0 0/.25))}
+.buddy p{position:relative;margin:0 0 30px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:800;font-size:18px}
+.buddy p::before{content:"";position:absolute;left:-11px;bottom:14px;border:10px solid transparent;border-right-color:inherit;border-left:0}
+.buddy.ok p{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.buddy.bad p{border-color:var(--b);background:color-mix(in srgb,var(--b) 12%,var(--card))}
+.spark{position:absolute;left:50%;top:30%;font-size:20px;pointer-events:none;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+.buddy.idle img{animation:breathe 3.2s ease-in-out infinite}
+.buddy.ok img{animation:jump .9s ease-out,breathe 3.2s ease-in-out .9s infinite}
+.buddy.bad img{animation:shake .8s ease-in-out,breathe 3.2s ease-in-out .8s infinite}
+.buddy.ok p,.buddy.bad p{animation:bub .35s ease-out}
+.spark{animation:fly .9s ease-out forwards}
+@keyframes breathe{50%{transform:translateY(-3px) scale(1.015)}}
+@keyframes jump{0%{transform:none}18%{transform:scale(1.08,.9)}45%{transform:translateY(-30px) scale(.97,1.05) rotate(-3deg)}70%{transform:translateY(0) scale(1.06,.94)}85%{transform:translateY(-8px)}100%{transform:none}}
+@keyframes shake{0%,100%{transform:none}15%{transform:rotate(-7deg)}30%{transform:rotate(6deg)}45%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}75%{transform:rotate(-4deg) translateX(-2px)}88%{transform:rotate(-3deg)}}
+@keyframes bub{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:none;opacity:1}}
+@keyframes fly{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2) rotate(var(--r))}}}
+.lock{color:var(--pri);font-weight:800}.lock[hidden]{display:none}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 30px;flex-wrap:wrap}
+#next.go{background:var(--ok)}
+footer{padding:0 0 40px;color:var(--mut);font-size:14px}
+/*lesson css*/
+#m1 button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.goal div b.ok{color:var(--ok)}.goal div b.no{color:var(--bad)}
+.pzbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}#pqS{font-weight:800}.pzh{margin:18px 0 6px;font-size:1.05rem;color:var(--pri)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Quadrilaterals</h1>
+<p>Prep 1 · Unit 3 · Lesson 5 · Drag, split, tear and shear, then unlock the challenges one by one.</p>
+<div class="top"><span class="pill">⭐ <b id="stars">0</b> / <b id="nst">0</b> unlocked</span><span class="pill">Score <b id="sc">0 / 0</b></span></div>
+</div></header>
+
+<main class="w">
+<nav class="steps"><div class="track"><i id="bar"></i></div><div class="dots" id="dots"></div></nav>
+
+<section data-free>
+<h2>1 · Parts of a quadrilateral</h2>
+<p class="lead">Drag the four vertices. Tap a button to light up each part of quadrilateral <b>ABCD</b>.</p>
+<div class="stage">
+ <svg class="board" id="q1" viewBox="0 0 320 240" aria-label="Quadrilateral ABCD"></svg>
+ <div>
+  <div class="row" id="m1"><button class="alt" data-m="vert">Vertices</button><button class="alt" data-m="sides">Sides</button><button class="alt" data-m="diag">Diagonals</button><button class="alt" data-m="opp">Opposite</button></div>
+  <div class="facts" id="f1" style="margin-top:10px"></div>
+ </div>
+</div>
+<div class="tip">A <b>quadrilateral</b> is a polygon with <b>four sides</b>. It has 4 vertices, 4 sides, 4 angles and <b>2 diagonals</b>.<br>We name it by its vertices <b>in order</b>: ABCD (or BCDA, …), never ACBD.<br>A <b>diagonal</b> is a line segment joining two <b>non-consecutive</b> (opposite) vertices: <b>AC</b> and <b>BD</b>.</div>
+</section>
+
+<section data-free>
+<h2>2 · The angles add up to 360°</h2>
+<p class="lead">Drag the vertices. Then split the quadrilateral by a diagonal, or tear off its four corners.</p>
+<div class="stage">
+ <svg class="board" id="q2" viewBox="0 0 320 300" aria-label="Quadrilateral with its four angles"></svg>
+ <div>
+  <div class="eq" id="eq2"></div>
+  <div class="facts" id="f2"></div>
+  <div class="row" style="margin-top:12px"><button id="sp2">⟋ Split by diagonal AC</button><button id="tr2">✂ Tear off the corners</button><button class="alt" id="bk2">↺ Back</button></div>
+ </div>
+</div>
+<div class="tip">The diagonal <b>AC</b> divides the quadrilateral into two triangles. The angles of each triangle add up to 180°, so<br><b>m(∠A) + m(∠B) + m(∠C) + m(∠D) = 180° + 180° = 360°</b>.<br>Torn off and put around one point, the four angles make a <b>complete angle</b> (360°).</div>
+</section>
+
+<section data-free>
+<h2>3 · The parallelogram</h2>
+<p class="lead">Drag <b class="ex">D</b> to push the parallelogram over, and drag <b class="cw">B</b> to stretch it. What always stays equal?</p>
+<div class="stage">
+ <svg class="board" id="q3" viewBox="0 0 320 240" aria-label="Parallelogram ABCD"></svg>
+ <div>
+  <div class="eq" id="eq3"></div>
+  <div class="facts" id="f3"></div>
+ </div>
+</div>
+<div class="tip">A <b>parallelogram</b> is a quadrilateral in which every two opposite sides are <b>parallel</b>: AB ∥ DC and AD ∥ BC. In a parallelogram:<br>• every two opposite sides are <b>equal in length</b>,<br>• every two opposite angles are <b>equal in measure</b>,<br>• every two consecutive angles are <b>supplementary</b> (their sum is 180°).</div>
+</section>
+
+<section data-free>
+<h2>4 · The diagonals of a parallelogram</h2>
+<p class="lead">The diagonals meet at <b class="cx">M</b>. Drag <b class="ex">D</b> or <b class="cw">B</b>, then spin the parallelogram half a turn about M.</p>
+<div class="stage">
+ <svg class="board" id="q4" viewBox="0 0 320 240" aria-label="Parallelogram with its diagonals"></svg>
+ <div>
+  <div class="facts" id="f4"></div>
+  <div class="row" style="margin-top:12px"><button id="sp4">↻ Spin 180° about M</button></div>
+ </div>
+</div>
+<div class="tip">The two diagonals of a parallelogram <b>bisect each other</b>: if they meet at M, then <b>AM = MC</b> and <b>BM = MD</b>. So M is the midpoint of both diagonals.<br>Turning the parallelogram half a turn (180°) about M puts it exactly on itself: A goes to C and B goes to D.</div>
+</section>
+
+<section data-free>
+<h2>5 · Finding unknown angles and sides</h2>
+<p class="lead">Read the problem, then press <b>Next step</b> to see each step of the solution.</p>
+<div class="stage">
+ <svg class="board" id="q5" viewBox="0 0 320 200" aria-label="Figure for the problem"></svg>
+ <div><div class="eq" id="eq5" style="font-size:20px"></div></div>
+</div>
+<ol class="sol" id="sol5"></ol>
+<div class="row"><button id="nx5">Next step ▶</button><button class="alt" id="nw5">New problem</button></div>
+<div class="tip">Name the property you use in every step: <b>angle sum 360°</b>, <b>opposite angles equal</b>, <b>consecutive angles supplementary</b>, <b>opposite sides equal</b> or <b>diagonals bisect each other</b>.</div>
+</section>
+
+<section><h2>Challenge 1 · The angle sum</h2><p class="lead">Use m(∠A) + m(∠B) + m(∠C) + m(∠D) = 360°.</p><div id="c1"></div></section>
+<section><h2>Challenge 2 · Parts and properties</h2><div id="c2"></div></section>
+<section><h2>Challenge 3 · Inside a parallelogram</h2><p class="lead">ABCD is a parallelogram. Its diagonals meet at M.</p><div id="c3"></div></section>
+<section><h2>Challenge 4 · Find x</h2><div id="c4"></div></section>
+<section><h2>Challenge 5 · Real life</h2><div id="c5"></div></section>
+<section data-drag><h2>Challenge 6 · Boss level: the star in the middle</h2><p class="lead">Drag the four vertices (they sit on grid points) to make a parallelogram <b>ABCD</b> whose diagonals meet exactly at the star <b class="cx">M</b>.</p>
+<svg class="board" id="q6" viewBox="0 0 320 240" style="max-width:460px;display:block;margin:auto" aria-label="Quadrilateral on a grid with a star"></svg>
+<div class="facts goal" id="f6" style="max-width:460px;margin:10px auto 0"></div></section>
+
+<div class="buddy idle" id="buddy" aria-live="polite"><div class="av" id="av"><img src="data:image/webp;base64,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OmMycGE6YTJjMzFkYjAtODA2Ni00Yjk0LWI0YTUtOThiZTM5NWEyMzFiAAAAA5RqdW1iAAAAKWp1bWRjMmFzABEAEIAAAKoAOJtxA2MycGEuYXNzZXJ0aW9ucwAAAAC5anVtYgAAAERqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmluZ3JlZGllbnQudjMAAAAAGGMyc2iPa7ER1UAPRDD2AyvGTC+cAAAAbWNib3KjaWRjOmZvcm1hdGppbWFnZS93ZWJwamluc3RhbmNlSUR4LHhtcDppaWQ6NDFmYjM0YjgtOTBhOS00N2NmLTk2MmYtNzg2OTk3MTg5ZWJjbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaCutRwm2+HC5JKeaquuuB5oAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIBqb+fzGYTZCIPCeow/y2WbvM6kjP+/V+G536AgrQg8vpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2j+90jbWVnGzVolf5PVmirVAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTAAAAAAAAAAAAAAAAGRoYXNoWCDDvmE98qpD5Bbyc10QbKW2+Iart6tbwRxib3x2Dib7fWRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBlbFmZsZW5ndGgZFocAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTphMmMzMWRiMC04MDY2LTRiOTQtYjRhNS05OGJlMzk1YTIzMWIvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDo0ZWQwMTY1My1jMTdlLTQ0OTktOWEyMS1jMWQ0ZDMxMjBlZjlyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggGpv5/MZhNkIg8J6jD/LZZu8zqSM/79X4bnfoCCtCDy+iY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIC1Dz3gSS94c5FSBLsafBJx63cMNsoR9SliD7NVgdHKKomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIC7a5iywytxO06DE/gU8bdUwb++4BpXkrzOAgGPv0HOIdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2WEBArsZtsdf1MnFWBKscQXDaDzkNFMhbaG+7EDA6MSjHMkJU5CLAy8Ivo9xU/J/5X7+DC3bPRl/KAtmDZUViFCQWAA==" alt="Dr. Mohamed Gamal"></div><p id="budT">Let's go!</p></div>
+<p class="lock" id="lock" hidden>🔒 Get every question in this challenge right to unlock the next one.</p>
+<div class="nav"><button class="alt" id="prev">← Back</button><span id="stepT"></span><button id="next">Next →</button></div>
+</main>
+<footer class="w">Prep 1 · Unit 3 · Lesson 5 · Made with Claude for Dr. Mohamed Gamal's students.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[rnd(0,a.length-1)];
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const fr=(n,d,cn='',cd='')=>`<span class="fr"><i class="${cn}">${n}</i><i class="${cd}">${d}</i></span>`;
+const red=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fx=(n,k=2)=>Number.isInteger(n)?String(n):String(+n.toFixed(k));
+let right=0,tot=0;const seen=new WeakSet();
+function score(ok,el){if(!seen.has(el)){seen.add(el);tot++;if(ok)right++;$('sc').textContent=right+' / '+tot}}
+const BUD={idle:["Let's go! You've got this.",'Take your time and think.'],ok:['Excellent!','Great job!','Well done, keep going!','Brilliant!'],bad:['Try again, you can do it!','Almost! Check your working.']};
+function burst(){const av=$('av');for(let i=0;i<10;i++){const sp=document.createElement('span'),a=Math.PI*2*i/10+Math.random()*.4,r=55+Math.random()*35;sp.className='spark';sp.textContent=pick(['⭐','✨','🌟']);sp.style.setProperty('--dx',Math.cos(a)*r+'px');sp.style.setProperty('--dy',Math.sin(a)*r+'px');sp.style.setProperty('--r',rnd(-90,90)+'deg');av.appendChild(sp);setTimeout(()=>sp.remove(),1000)}}
+function mood(m,txt){const b=$('buddy');b.classList.remove('idle','ok','bad');void b.offsetWidth;b.classList.add(m);$('budT').textContent=txt||pick(BUD[m]);if(m=='ok'&&!red())burst()}
+/* SVG helpers: pt(svg,e) gives the pointer in SVG units; drag(svg,{move,down,up}) calls move(id,p) while a .h[data-h] handle is dragged */
+function pt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function drag(svg,o){let id=null;
+ svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.h');if(h){id=h.dataset.h;svg.setPointerCapture(e.pointerId);e.preventDefault();o.down&&o.down(id,pt(svg,e))}});
+ svg.addEventListener('pointermove',e=>{if(id!==null)o.move(id,pt(svg,e))});
+ const up=()=>{if(id!==null){const k=id;id=null;o.up&&o.up(k)}};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up)}
+/* answers: numbers, fractions like -3/4, decimals; several accepted answers separated by | ; otherwise text compared without case or spaces */
+function num(x){x=String(x).trim().replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/,/g,'');const m=x.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);if(m)return m[1]/m[2];return x!==''&&!isNaN(x)?+x:null}
+const norm=x=>String(x).toLowerCase().replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/°/g,'');
+function same(v,a){if(String(v).trim()==='')return false;return String(a).split('|').some(t=>{const p=num(v),q=num(t);return p!==null&&q!==null?Math.abs(p-q)<1e-9:norm(v)==norm(t)})}
+function inQ(h,a,w){return `<div class="q"><span>${h}</span> <input data-a="${a}"${w?` style="width:${w}"`:''} aria-label="answer"> <button class="chk">Check</button> <span class="fb"></span></div>`}
+function mcQ(h,opts,good){return `<div class="q"><span>${h}</span><div class="mc">${opts.map(o=>`<button data-ok="${o==good?1:0}">${o}</button>`).join('')}</div><span class="fb"></span></div>`}
+const box=a=>`<input data-a="${a}" aria-label="missing value">`;
+function tblQ(rows){return `<div class="q"><div class="tw"><table class="rt">${rows.map(([th,cells])=>`<tr><th>${th}</th>${cells.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div><button class="chk">Check</button> <span class="fb"></span></div>`}
+/* a drag challenge: call win(anyElementInsideTheSection) when the student has done it */
+function win(el){const s=el.closest('section');if(s&&!s.dataset.won){s.dataset.won=1;mood('ok');setTimeout(check)}}
+
+/* ======== lesson ======== */
+BUD.ok.push('360° all round!');BUD.bad.push('Tip: the four angles of a quadrilateral add up to 360°.','Tip: in a parallelogram, consecutive angles add up to 180°.');
+/* ---- geometry helpers ---- */
+const D=180/Math.PI,PI=Math.PI,V2=(x,y)=>({x,y}),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),n2=v=>(+v).toFixed(2);
+const dst=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y),dir=(V,P)=>Math.atan2(P.y-V.y,P.x-V.x),at=(V,r,t)=>V2(V.x+r*Math.cos(t),V.y+r*Math.sin(t)),mid=(P,Q)=>V2((P.x+Q.x)/2,(P.y+Q.y)/2);
+const nrm=a=>{while(a<=-PI)a+=2*PI;while(a>PI)a-=2*PI;return a};
+function corner(V,P,R){const a1=dir(V,P),d=nrm(dir(V,R)-a1);return d>0?{s:a1,a:d}:{s:a1+d,a:-d}}
+function lr(v,t){const f=v.map(x=>Math.floor(x+1e-9));const r=Math.round(t-f.reduce((a,b)=>a+b,0));v.map((x,i)=>[x-f[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,Math.max(0,r)).forEach(([,i])=>f[i]++);return f}
+const KA=['#f39c12','var(--o)'],KB=['#2f80ed','var(--w)'],KC=['#e0457b','var(--ex)'],KG=['#1e9e55','var(--ok)'],KP=['#8e5bd8','var(--me)'],KT=['#0f8a7a','var(--x)'],KQ=[KA,KB,KC,KP],NM='ABCD',CC=['co','cw','ex','me'];
+const T_=(p,s,o='')=>`<text x="${n2(p.x)}" y="${n2(p.y)}" text-anchor="middle" dominant-baseline="central" font-weight="900" ${o}>${s}</text>`;
+function mark(V,c,r,K,lab){const e1=at(V,r,c.s),e2=at(V,r,c.s+c.a);let s;
+ if(Math.abs(c.a-PI/2)<1e-7){const k=r*.6,p1=at(V,k,c.s),p3=at(V,k,c.s+c.a),p2=V2(p1.x+p3.x-V.x,p1.y+p3.y-V.y);
+  s=`<path d="M${n2(V.x)} ${n2(V.y)}L${n2(p1.x)} ${n2(p1.y)}L${n2(p2.x)} ${n2(p2.y)}L${n2(p3.x)} ${n2(p3.y)}Z" fill="${K[0]}" fill-opacity=".25" stroke="${K[0]}" stroke-width="2.5"/>`}
+ else s=`<path d="M${n2(V.x)} ${n2(V.y)}L${n2(e1.x)} ${n2(e1.y)}A${r} ${r} 0 0 1 ${n2(e2.x)} ${n2(e2.y)}Z" fill="${K[0]}" fill-opacity=".22"/><path d="M${n2(e1.x)} ${n2(e1.y)}A${r} ${r} 0 0 1 ${n2(e2.x)} ${n2(e2.y)}" fill="none" stroke="${K[0]}" stroke-width="2.5"/>`;
+ if(lab!=null)s+=T_(at(V,r+15+(c.a<.55?10:0),c.s+c.a/2),lab,`font-size="15" style="fill:${K[1]}"`);return s}
+function hd(id,p,col){return `<g class="h" data-h="${id}"><circle cx="${n2(p.x)}" cy="${n2(p.y)}" r="20" fill="transparent"/><circle cx="${n2(p.x)}" cy="${n2(p.y)}" r="8" fill="${col}" stroke="#fff" stroke-width="3"/></g>`}
+const poly=(P,o='')=>`<path d="M${P.map(p=>n2(p.x)+' '+n2(p.y)).join('L')}Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round" ${o}/>`;
+const seg=(P,Q,col,w=3,o='')=>`<line x1="${n2(P.x)}" y1="${n2(P.y)}" x2="${n2(Q.x)}" y2="${n2(Q.y)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" ${o}/>`;
+const cq=Q=>Q.map((V,i)=>corner(V,Q[(i+3)%4],Q[(i+1)%4]));
+const cen=Q=>V2(Q.reduce((a,p)=>a+p.x,0)/Q.length,Q.reduce((a,p)=>a+p.y,0)/Q.length);
+function vlab(Q,i,t){const G=cen(Q),V=Q[i],d=dst(V,G)||1;return T_(V2(V.x+(V.x-G.x)/d*19,V.y+(V.y-G.y)/d*19),t||NM[i],'font-size="17" fill="currentColor"')}
+function convex(Q){const z=Q.map((p,i)=>{const a=Q[(i+1)%4],b=Q[(i+2)%4];return (a.x-p.x)*(b.y-a.y)-(a.y-p.y)*(b.x-a.x)});return (z.every(v=>v>0)||z.every(v=>v<0))&&cq(Q).every(k=>k.a*D>=12&&k.a*D<=168)}
+const cm=v=>fx(v/20,1);
+function slab(P,Q,G,txt,K,inn){const m=mid(P,Q),t=dir(P,Q);let nx=-Math.sin(t),ny=Math.cos(t);if((nx*(m.x-G.x)+ny*(m.y-G.y)<0)!=!!inn){nx=-nx;ny=-ny}const o=12+26*Math.abs(nx)+5*Math.abs(ny);return T_(V2(m.x+nx*o,m.y+ny*o),txt,`font-size="15" style="fill:${K?K[1]:'currentColor'}"`)}
+function tick(P,Q,n,col,f=.5){const m=V2(P.x+(Q.x-P.x)*f,P.y+(Q.y-P.y)*f),t=dir(P,Q);let s='';for(let i=0;i<n;i++){const c=at(m,(i-(n-1)/2)*6,t),a=at(c,8,t+PI/2),b=at(c,-8,t+PI/2);s+=seg(a,b,col,3)}return s}
+function chev(P,Q,n,col,f=.5){const m=V2(P.x+(Q.x-P.x)*f,P.y+(Q.y-P.y)*f),t=dir(P,Q);let s='';for(let i=0;i<n;i++){const c=at(m,(i-(n-1)/2)*8,t),tip=at(c,4,t),b=at(c,-4,t),l=at(b,6,t+PI/2),r=at(b,-6,t+PI/2);s+=`<path d="M${n2(l.x)} ${n2(l.y)}L${n2(tip.x)} ${n2(tip.y)}L${n2(r.x)} ${n2(r.y)}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`}return s}
+/* flying angle wedges */
+function sector(r,a){const e=at(V2(0,0),r,a);return `M0 0L${r} 0A${r} ${r} 0 ${a>PI?1:0} 1 ${n2(e.x)} ${n2(e.y)}Z`}
+function fly(g,W,ms,done){const n=W.length,st=performance.now(),gp=n>1?.14:0;W.forEach(w=>w.dt=nrm(w.t1-w.t0));
+ const f=t=>{const k=red()?1:Math.min(1,(t-st)/ms);
+  g.innerHTML=W.map((w,i)=>{let q=cl((k-i*gp)/(1-(n-1)*gp),0,1);q=q<.5?2*q*q:1-(-2*q+2)**2/2;
+   const x=w.x0+(w.x1-w.x0)*q,y=w.y0+(w.y1-w.y0)*q,th=w.t0+w.dt*q;
+   return `<g transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(th*D)})"><path d="${sector(w.r,w.a)}" fill="${w.c}" fill-opacity=".9" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></g>`+T_(at(V2(x,y),w.r*.64,th+w.a/2),w.l,'font-size="14" fill="#fff"')}).join('');
+  if(k<1)requestAnimationFrame(f);else done&&done()};requestAnimationFrame(f)}
+const rev=W=>W.map(w=>({...w,x0:w.x1,y0:w.y1,t0:w.t1,x1:w.x0,y1:w.y0,t1:w.t0}));
+const GRID=id=>`<defs><pattern id="${id}" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="1.6" fill="currentColor" opacity=".3"/><circle cx="20" cy="0" r="1.6" fill="currentColor" opacity=".3"/><circle cx="0" cy="20" r="1.6" fill="currentColor" opacity=".3"/><circle cx="20" cy="20" r="1.6" fill="currentColor" opacity=".3"/></pattern></defs><rect width="320" height="240" fill="url(#${id})"/>`;
+const S20=p=>V2(p.x*20,p.y*20),gsnap=p=>V2(cl(Math.round(p.x/20),1,15),cl(Math.round(p.y/20),1,11));
+function moveQ(Q,i,p,box){const N=Q.slice();N[i]=V2(cl(p.x,box[0],box[2]),cl(p.y,box[1],box[3]));return convex(N)?N:null}
+
+/* ---- 1 · parts ---- */
+let Q1=[V2(46,186),V2(252,200),V2(284,62),V2(96,38)],m1='sides';const seen1=new Set();
+function r1(){const Q=Q1,G=cen(Q),c=cq(Q),L=(i,j)=>cm(dst(Q[i],Q[j]))+' cm';let s=poly(Q,'fill="#2f80ed" fill-opacity=".07"'),f='';
+ if(m1=='vert'){s+=Q.map((V,i)=>mark(V,c[i],22,KQ[i],'∠'+NM[i])).join('')+Q.map((V,i)=>`<circle cx="${n2(V.x)}" cy="${n2(V.y)}" r="15" fill="${KQ[i][0]}" fill-opacity=".25"/>`).join('');
+  f=`<div><span>vertices</span><b>A, B, C, D</b></div><div><span>angles</span><b>∠A, ∠B, ∠C, ∠D</b></div><div><span>consecutive vertices</span><b>A and B, B and C, …</b></div><div><span>opposite vertices</span><b>A and C, B and D</b></div>`}
+ if(m1=='sides'){s+=[0,1,2,3].map(i=>seg(Q[i],Q[(i+1)%4],KQ[i][0],6)+slab(Q[i],Q[(i+1)%4],G,NM[i]+NM[(i+1)%4],KQ[i])).join('');
+  f=[0,1,2,3].map(i=>`<div><span class="${CC[i]}">side ${NM[i]+NM[(i+1)%4]}</span><b class="${CC[i]}">${L(i,(i+1)%4)}</b></div>`).join('')+`<div><span>consecutive sides</span><b>AB and BC, …</b></div>`}
+ if(m1=='diag'){s+=seg(Q[0],Q[2],KC[0],4,'stroke-dasharray="9 6"')+seg(Q[1],Q[3],KP[0],4,'stroke-dasharray="9 6"')+T_(at(V2(Q[0].x+(Q[2].x-Q[0].x)*.25,Q[0].y+(Q[2].y-Q[0].y)*.25),16,dir(Q[0],Q[2])-PI/2),'AC','font-size="15" style="fill:var(--ex)"')+T_(at(V2(Q[1].x+(Q[3].x-Q[1].x)*.25,Q[1].y+(Q[3].y-Q[1].y)*.25),16,dir(Q[1],Q[3])+PI/2),'BD','font-size="15" style="fill:var(--me)"');
+  f=`<div><span class="ex">diagonal AC</span><b class="ex">${L(0,2)}</b></div><div><span class="me">diagonal BD</span><b class="me">${L(1,3)}</b></div><div><span>number of diagonals</span><b>2</b></div><div><span>a diagonal joins</span><b>two opposite vertices</b></div>`}
+ if(m1=='opp'){s+=seg(Q[0],Q[1],KA[0],6)+seg(Q[2],Q[3],KA[0],6)+seg(Q[1],Q[2],KB[0],6)+seg(Q[3],Q[0],KB[0],6)+mark(Q[0],c[0],22,KC,null)+mark(Q[2],c[2],22,KC,null)+mark(Q[1],c[1],22,KP,null)+mark(Q[3],c[3],22,KP,null);
+  f=`<div><span class="co">opposite sides</span><b class="co">AB and CD</b></div><div><span class="cw">opposite sides</span><b class="cw">BC and DA</b></div><div><span class="ex">opposite angles</span><b class="ex">∠A and ∠C</b></div><div><span class="me">opposite angles</span><b class="me">∠B and ∠D</b></div>`}
+ s+=Q.map((V,i)=>vlab(Q,i)+hd(i,V,KQ[i][0])).join('');$('q1').innerHTML=s;$('f1').innerHTML=f;
+ [...$('m1').children].forEach(b=>b.classList.toggle('on',b.dataset.m==m1))}
+$('m1').onclick=e=>{const b=e.target.closest('button');if(!b)return;m1=b.dataset.m;seen1.add(m1);r1();if(seen1.size==4&&!seen1.done){seen1.done=1;mood('ok','You know every part of a quadrilateral!')}};
+drag($('q1'),{move(id,p){const N=moveQ(Q1,+id,p,[16,16,304,224]);if(N){Q1=N;r1()}}});
+r1();
+
+/* ---- 2 · angle sum 360 ---- */
+let Q2=[V2(40,172),V2(236,188),V2(290,52),V2(112,26)],st2=0,busy2=0,W2=null;
+function r2(){const Q=Q2,c=cq(Q),d=lr(c.map(k=>k.a*D),360);let s=`<circle cx="160" cy="252" r="3" fill="currentColor" opacity="${st2==2?1:.3}"/>`;
+ if(st2==1){s+=poly([Q[0],Q[1],Q[2]],'fill="#f39c12" fill-opacity=".25" stroke="none"')+poly([Q[0],Q[2],Q[3]],'fill="#2f80ed" fill-opacity=".25" stroke="none"');
+  const t1=[corner(Q[0],Q[1],Q[2]),corner(Q[1],Q[2],Q[0]),corner(Q[2],Q[0],Q[1])],t2=[corner(Q[0],Q[2],Q[3]),corner(Q[2],Q[3],Q[0]),corner(Q[3],Q[0],Q[2])];
+  s+=[0,1,2].map(i=>mark(Q[i],t1[i],i==1?24:30,KA,null)).join('')+[0,2,3].map((v,i)=>mark(Q[v],t2[i],v==3?24:22,KB,null)).join('')+seg(Q[0],Q[2],'currentColor',3,'stroke-dasharray="8 5"')}
+ s+=poly(Q,`fill="#8e5bd8" fill-opacity="${st2==1?0:.07}" ${st2==2?'stroke-dasharray="7 6"':''}`);
+ if(st2==0)s+=Q.map((V,i)=>mark(V,c[i],24,KQ[i],d[i]+'°')).join('');
+ if(st2==1)s+=T_(mid(mid(Q[0],Q[2]),Q[1]),'180°','font-size="16" style="fill:var(--o)"')+T_(mid(mid(Q[0],Q[2]),Q[3]),'180°','font-size="16" style="fill:var(--w)"');
+ s+=Q.map((V,i)=>vlab(Q,i)+hd(i,V,KQ[i][0])).join('')+'<g id="w2g"></g>'+(st2==2?T_(V2(160,292),'complete angle = 360°','font-size="15" fill="currentColor"'):'');
+ $('q2').innerHTML=s;
+ $('eq2').innerHTML=d.map((v,i)=>`<span class="${CC[i]}">${v}°</span>`).join(' + ')+' = 360°';
+ $('f2').innerHTML=st2==1?`<div><span class="co">angles of △ABC</span><b class="co">180°</b></div><div><span class="cw">angles of △ACD</span><b class="cw">180°</b></div><div><span>quadrilateral ABCD</span><b>180° + 180° = 360°</b></div>`:
+  d.map((v,i)=>`<div><span class="${CC[i]}">m(∠${NM[i]})</span><b class="${CC[i]}">${v}°</b></div>`).join('')+`<div><span>sum</span><b>360°</b></div>`}
+drag($('q2'),{move(id,p){if(busy2)return;const N=moveQ(Q2,+id,p,[16,16,304,196]);if(N){Q2=N;st2=0;r2()}}});
+$('sp2').onclick=()=>{if(busy2)return;if(st2==2){$('w2g').innerHTML=''}st2=1;r2();mood('ok','Two triangles: 180° + 180° = 360°!')};
+$('tr2').onclick=()=>{if(busy2||st2==2)return;st2=2;r2();const Q=Q2,c=cq(Q);let cum=0;
+ W2=Q.map((V,i)=>{const r=Math.min(30,.42*Math.min(dst(V,Q[(i+1)%4]),dst(V,Q[(i+3)%4]))),w={r,a:c[i].a,c:KQ[i][0],l:NM[i],x0:V.x,y0:V.y,t0:c[i].s,x1:160,y1:252,t1:cum};cum+=c[i].a;return w});
+ busy2=1;fly($('w2g'),W2,3000,()=>{busy2=0;mood('ok','The four angles fill a whole turn: 360°!')})};
+$('bk2').onclick=()=>{if(busy2)return;if(st2==2){busy2=1;fly($('w2g'),rev(W2),1700,()=>{busy2=0;st2=0;r2()})}else{st2=0;r2()}};
+r2();
+
+/* ---- 3 · parallelogram (shear) ---- */
+const A0=V2(40,200);
+function pgram(P){const A=A0,B=V2(A.x+P.b,A.y),Dd=V2(A.x+P.v.x,A.y+P.v.y);return [A,B,V2(B.x+P.v.x,B.y+P.v.y),Dd]}
+function setPg(P,id,p){const N={b:P.b,v:{...P.v}};if(id=='1')N.b=cl(p.x-A0.x,100,230);else{N.v.x=Math.round(p.x-A0.x);N.v.y=Math.round(cl(p.y,42,135)-A0.y);if(Math.abs(N.v.x)<6)N.v.x=0}
+ const Q=pgram(N);if(Q[2].x>306||Q[3].x<30||Math.abs(N.v.x)>Math.abs(N.v.y)*1.6)return null;return N}
+function pgAng(P){const a=Math.atan2(-P.v.y,P.v.x)*D;return P.v.x==0?90:Math.round(a)}
+let P3={b:180,v:V2(55,-130)},rt3=0;
+function r3(){const Q=pgram(P3),G=cen(Q),a=pgAng(P3),b=180-a,c=cq(Q),ab=cm(P3.b),ad=cm(Math.hypot(P3.v.x,P3.v.y));
+ let s=poly(Q,'fill="#f39c12" fill-opacity=".08"')+mark(Q[0],c[0],24,KA,a+'°')+mark(Q[2],c[2],24,KA,a+'°')+mark(Q[1],c[1],24,KB,b+'°')+mark(Q[3],c[3],24,KB,b+'°');
+ s+=chev(Q[0],Q[1],1,KP[0],.5)+chev(Q[3],Q[2],1,KP[0],.5)+chev(Q[0],Q[3],2,KT[0],.5)+chev(Q[1],Q[2],2,KT[0],.5);
+ s+=tick(Q[0],Q[1],1,KP[0],.25)+tick(Q[3],Q[2],1,KP[0],.25)+tick(Q[0],Q[3],2,KT[0],.25)+tick(Q[1],Q[2],2,KT[0],.25);
+ s+=slab(Q[0],Q[1],G,ab+' cm',KP)+slab(Q[3],Q[2],G,ab+' cm',KP)+slab(Q[1],Q[2],G,ad+' cm',KT,1)+slab(Q[0],Q[3],G,ad+' cm',KT,1);
+ s+=Q.map((V,i)=>vlab(Q,i)).join('')+hd('1',Q[1],KB[0])+hd('3',Q[3],KC[0]);$('q3').innerHTML=s;
+ $('eq3').innerHTML=`<span class="co">${a}°</span> + <span class="cw">${b}°</span> = 180°`;
+ $('f3').innerHTML=`<div><span class="me">AB = DC</span><b class="me">${ab} cm</b></div><div><span class="cx">AD = BC</span><b class="cx">${ad} cm</b></div><div><span class="co">m(∠A) = m(∠C)</span><b class="co">${a}°</b></div><div><span class="cw">m(∠B) = m(∠D)</span><b class="cw">${b}°</b></div><div><span>consecutive: m(∠A) + m(∠B)</span><b>180°</b></div>`;
+ if(a==90&&!rt3)mood('ok','All four angles are right angles: this parallelogram is a rectangle!');rt3=a==90}
+drag($('q3'),{move(id,p){const N=setPg(P3,id,p);if(N){P3=N;r3()}}});
+r3();
+
+/* ---- 4 · diagonals bisect each other + half turn ---- */
+let P4={b:180,v:V2(65,-140)},busy4=0;
+function r4(th){const Q=pgram(P4),M=mid(Q[0],Q[2]),G=cen(Q);
+ let s=poly(Q,'fill="#2f80ed" fill-opacity=".07"')+seg(Q[0],M,KC[0],4)+seg(M,Q[2],KC[0],4)+seg(Q[1],M,KP[0],4)+seg(M,Q[3],KP[0],4)+
+  tick(Q[0],M,1,KC[0])+tick(M,Q[2],1,KC[0])+tick(Q[1],M,2,KP[0])+tick(M,Q[3],2,KP[0])+`<circle cx="${n2(M.x)}" cy="${n2(M.y)}" r="5" fill="#0f8a7a"/>`+T_(V2(M.x+16,M.y),'M','font-size="16" style="fill:var(--x)"');
+ if(th!=null){const R=p=>{const dx=p.x-M.x,dy=p.y-M.y,c=Math.cos(th),sn=Math.sin(th);return V2(M.x+dx*c-dy*sn,M.y+dx*sn+dy*c)},RQ=Q.map(R);
+  s+=poly(RQ,'fill="#0f8a7a" fill-opacity=".12" stroke-dasharray="6 5" style="stroke:var(--x)"')+RQ.map((p,i)=>`<circle cx="${n2(p.x)}" cy="${n2(p.y)}" r="12" fill="${KQ[i][0]}" stroke="#fff" stroke-width="2"/>`+T_(p,NM[i],'font-size="14" fill="#fff"')).join('')}
+ s+=Q.map((V,i)=>vlab(Q,i)).join('')+(th==null?hd('1',Q[1],KB[0])+hd('3',Q[3],KC[0]):'');$('q4').innerHTML=s;
+ const am=cm(dst(Q[0],M)),bm=cm(dst(Q[1],M));
+ $('f4').innerHTML=`<div><span class="ex">AM = MC</span><b class="ex">${am} cm</b></div><div><span class="ex">AC = 2 × AM</span><b class="ex">${cm(dst(Q[0],Q[2]))} cm</b></div><div><span class="me">BM = MD</span><b class="me">${bm} cm</b></div><div><span class="me">BD = 2 × BM</span><b class="me">${cm(dst(Q[1],Q[3]))} cm</b></div>`}
+drag($('q4'),{move(id,p){if(busy4)return;const N=setPg(P4,id,p);if(N){P4=N;r4()}}});
+$('sp4').onclick=()=>{if(busy4)return;busy4=1;const st=performance.now(),ms=2200;
+ const f=t=>{const k=red()?1:Math.min(1,(t-st)/ms),e=k<.5?2*k*k:1-(-2*k+2)**2/2;r4(PI*e);if(k<1)requestAnimationFrame(f);else{busy4=0;r4(PI);mood('ok','Half a turn and it fits on itself: A lands on C, B lands on D!')}};requestAnimationFrame(f)};
+r4();
+
+/* ---- 5 · step-by-step solver ---- */
+let S5;
+const xl=(V,c,txt,K)=>{const b=c.s+c.a/2,p=at(V,34+3.8*txt.length,b);return T_(p,txt,`font-size="15" style="fill:${K[1]}"`)};
+function fig5(t){const Q=[V2(40,165),V2(220,165),V2(285,40),V2(105,40)],G=cen(Q),c=cq(Q);let s='';
+ if(t.k=='sum'){const Z=[V2(40,170),V2(250,178),V2(270,48),V2(80,30)],cz=cq(Z);s=poly(Z,'fill="#8e5bd8" fill-opacity=".08"')+Z.map((V,i)=>mark(V,cz[i],22,KQ[i],i==3?'?':t.g[i]+'°')+vlab(Z,i)).join('')}
+ else if(t.k=='opp')s=poly(Q,'fill="#f39c12" fill-opacity=".08"')+mark(Q[0],c[0],24,KA,null)+mark(Q[2],c[2],24,KA,null)+xl(Q[0],c[0],t.ea,KA)+xl(Q[2],c[2],t.ec,KA)+Q.map((V,i)=>vlab(Q,i)).join('')+chev(Q[0],Q[1],1,KP[0])+chev(Q[3],Q[2],1,KP[0])+chev(Q[0],Q[3],2,KT[0])+chev(Q[1],Q[2],2,KT[0]);
+ else if(t.k=='cons')s=poly(Q,'fill="#f39c12" fill-opacity=".08"')+mark(Q[0],c[0],24,KA,null)+mark(Q[1],c[1],24,KB,null)+xl(Q[0],c[0],t.ea,KA)+xl(Q[1],c[1],t.eb,KB)+Q.map((V,i)=>vlab(Q,i)).join('')+chev(Q[0],Q[1],1,KP[0])+chev(Q[3],Q[2],1,KP[0])+chev(Q[0],Q[3],2,KT[0])+chev(Q[1],Q[2],2,KT[0]);
+ else{const M=mid(Q[0],Q[2]);s=poly(Q,'fill="#2f80ed" fill-opacity=".07"')+seg(Q[0],Q[2],KC[0],3)+seg(Q[1],Q[3],KP[0],3)+`<circle cx="${M.x}" cy="${M.y}" r="4.5" fill="#0f8a7a"/>`+T_(V2(M.x,M.y+16),'M','font-size="15" style="fill:var(--x)"')+
+  T_(at(mid(Q[0],M),14,dir(Q[0],M)-PI/2),t.ea,'font-size="14" style="fill:var(--ex)"')+T_(at(mid(M,Q[2]),14,dir(M,Q[2])-PI/2),t.ec,'font-size="14" style="fill:var(--ex)"')+Q.map((V,i)=>vlab(Q,i)).join('')}
+ $('q5').innerHTML=s}
+function mk5(k){const r={k};
+ if(k=='sum'){let a,b,c;do{a=rnd(70,110);b=rnd(60,120);c=rnd(55,100)}while(360-a-b-c<45||360-a-b-c>130);r.g=[a,b,c];const x=360-a-b-c;r.q=`In quadrilateral ABCD: m(∠A) = ${a}°, m(∠B) = ${b}°, m(∠C) = ${c}°. Find m(∠D).`;
+  r.L=[['Angle sum of a quadrilateral','m(∠A) + m(∠B) + m(∠C) + m(∠D) = 360°'],['Add the known angles',`${a}° + ${b}° + ${c}° = ${a+b+c}°`],['Subtract from 360°',`m(∠D) = 360° − ${a+b+c}° = <b class="cx">${x}°</b>`],['Check',`${a} + ${b} + ${c} + ${x} = 360 ✓`]]}
+ if(k=='opp'){const x=pick([25,30,35]),A=rnd(2*x+5,Math.min(80,3*x-5)),p=A-2*x,q=3*x-A;r.ea=`(2x + ${p})°`;r.ec=`(3x − ${q})°`;
+  r.q=`ABCD is a parallelogram. m(∠A) = (2x + ${p})° and m(∠C) = (3x − ${q})°. Find x, then m(∠B).`;
+  r.L=[['Opposite angles of a parallelogram are equal',`2x + ${p} = 3x − ${q}`],['Solve for x',`x = ${p} + ${q} = <b class="cx">${x}</b>`],['Substitute',`m(∠A) = 2 × ${x} + ${p} = ${A}°`],['Consecutive angles are supplementary',`m(∠B) = 180° − ${A}° = <b class="cx">${180-A}°</b>`]]}
+ if(k=='cons'){const [m,x]=pick([[2,60],[3,45],[4,36],[5,30]]);r.ea='x°';r.eb=`${m}x°`;
+  r.q=`ABCD is a parallelogram. m(∠A) = x° and m(∠B) = ${m}x°. Find x, then m(∠C) and m(∠D).`;
+  r.L=[['Consecutive angles are supplementary',`x + ${m}x = 180`],['Collect like terms',`${m+1}x = 180`],['Divide',`x = 180 ÷ ${m+1} = <b class="cx">${x}</b>`],['Opposite angles are equal',`m(∠C) = m(∠A) = ${x}°, m(∠D) = m(∠B) = ${m*x}°`]]}
+ if(k=='diag'){const y=rnd(2,7),c=rnd(1,5),AM=2*y+c;r.ea=`2y + ${c}`;r.ec=`${AM}`;
+  r.q=`ABCD is a parallelogram. Its diagonals meet at M. AM = (2y + ${c}) cm and MC = ${AM} cm. Find y, then AC.`;
+  r.L=[['The diagonals bisect each other',`AM = MC → 2y + ${c} = ${AM}`],['Subtract',`2y = ${AM} − ${c} = ${2*y}`],['Divide',`y = ${2*y} ÷ 2 = <b class="cx">${y}</b>`],['M is the midpoint of AC',`AC = 2 × ${AM} = <b class="cx">${2*AM} cm</b>`]]}
+ return r}
+function r5(){$('eq5').innerHTML=S5.q;fig5(S5);$('sol5').innerHTML=S5.L.slice(0,S5.n).map(([a,b])=>`<li><small>${a}</small><span class="big" style="font-size:19px">${b}</span></li>`).join('');$('nx5').disabled=S5.n>=S5.L.length}
+let K5=0;const KS=['opp','sum','cons','diag'];
+function new5(){K5=(K5+1)%4;S5=mk5(KS[K5]);S5.n=0;r5()}
+$('nx5').onclick=()=>{S5.n++;r5();if(S5.n>=S5.L.length)mood('ok')};$('nw5').onclick=new5;
+S5=mk5('opp');S5.n=0;r5();
+
+/* ---- challenges ---- */
+{const a=rnd(70,110),b=rnd(60,100),c=rnd(80,120),[m,x]=pick([[[1,2,3,4],36],[[2,3,4,6],24],[[1,2,4,5],30],[[3,4,5,6],20]]),t=k=>k==1?'x':k+'x';
+ $('c1').innerHTML=inQ(`In quadrilateral ABCD, m(∠A) = ${a}°, m(∠B) = ${b}° and m(∠C) = ${c}°. Find m(∠D).`,360-a-b-c)+
+  inQ('A quadrilateral has three right angles. Find the measure of the fourth angle.',90)+
+  inQ(`The measures of the angles of a quadrilateral are ${m.map(t).join('°, ')}°. Find x.`,x)+
+  inQ('The four angles of a quadrilateral are equal. Find the measure of each angle.',90)}
+
+$('c2').innerHTML=mcQ('The number of diagonals of a quadrilateral is',['1','2','4'],'2')+
+ mcQ('In quadrilateral ABCD, the side opposite to <b>AB</b> is',['BC','CD','DA'],'CD')+
+ mcQ('The diagonals of a parallelogram',['bisect each other','are always equal in length','are always perpendicular'],'bisect each other')+
+ mcQ('Any two consecutive angles of a parallelogram are',['equal','supplementary','complementary'],'supplementary')+
+ mcQ('In parallelogram ABCD, <b>AD ∥</b>',['AB','BC','CD'],'BC');
+
+{const a=rnd(55,80),ab=rnd(6,12),ad=rnd(4,ab-1),am=rnd(4,9),bm=rnd(3,8);
+ $('c3').innerHTML=tblQ([['Angle',['∠A','∠B','∠C','∠D']],['Measure (°)',[a,box(180-a),box(a),box(180-a)]]])+
+  inQ(`AB = ${ab} cm. Find CD. (cm)`,ab)+inQ(`AB = ${ab} cm and AD = ${ad} cm. Find the perimeter of ABCD. (cm)`,2*(ab+ad))+
+  inQ(`AM = ${am} cm. Find AC. (cm)`,2*am)+inQ(`BD = ${2*bm} cm. Find BM. (cm)`,bm)}
+
+{const x=pick([15,20,25]),A=3*x+10,k=pick([[1,1,60],[1,2,40],[2,3,30]]),y=rnd(3,8),c=rnd(1,6),p=rnd(2,6),xq=rnd(3,7);
+ $('c4').innerHTML=inQ(`ABCD is a parallelogram. m(∠A) = (3x + 10)° and m(∠C) = (5x − ${5*x-A})°. Find x.`,x)+
+  inQ(`ABCD is a parallelogram. m(∠A) = ${k[0]==1?'':k[0]}x° and m(∠B) = (${k[1]==1?'':k[1]}x + ${180-(k[0]+k[1])*k[2]})°. Find x.`,k[2])+
+  inQ(`ABCD is a parallelogram whose diagonals meet at M. BM = (3y − ${c}) cm and MD = ${3*y-c} cm. Find y.`,y)+
+  inQ(`ABCD is a parallelogram with AB = (x + ${p}) cm, BC = 2x cm and perimeter ${2*(3*xq+p)} cm. Find x.`,xq)}
+
+$('c5').innerHTML=inQ('A farmer in Fayoum has a field shaped like a quadrilateral. Three of its angles measure 85°, 95° and 110°. Find the fourth angle.',70)+
+ inQ('A garden gate in Cairo is shaped like a parallelogram. One of its angles measures 65°. Find the measure of the angle next to it.',115)+
+ inQ('A parallelogram-shaped tile has sides 12 cm and 7 cm. Find its perimeter. (cm)',38)+
+ inQ('A folding shelf is a parallelogram. One of its diagonals is 50 cm long. How far is the meeting point of the diagonals from each end of that diagonal? (cm)',25);
+
+/* ---- 6 · boss ---- */
+const M6=V2(8,6);let G6=[V2(3,9),V2(12,10),V2(12,2),V2(5,2)];
+function r6(){const Q=G6.map(S20),m1=mid(G6[0],G6[2]),m2=mid(G6[1],G6[3]),k1=m1.x==M6.x&&m1.y==M6.y,k2=m2.x==M6.x&&m2.y==M6.y;
+ const z=(G6[1].x-G6[0].x)*(G6[2].y-G6[0].y)-(G6[1].y-G6[0].y)*(G6[2].x-G6[0].x),flat=z==0,okk=k1&&k2&&!flat,Mp=S20(M6);
+ const star=(c,r)=>{let p='';for(let i=0;i<10;i++){const q=at(c,i%2?r*.45:r,-PI/2+i*PI/5);p+=(i?'L':'M')+n2(q.x)+' '+n2(q.y)}return `<path d="${p}Z" fill="#e8a317" stroke="#fff" stroke-width="1.5"/>`};
+ let s=GRID('g6')+poly(Q,`fill="${okk?'#1e9e55':'#8e5bd8'}" fill-opacity="${okk?.22:.08}"`)+seg(Q[0],Q[2],KC[0],3,'stroke-dasharray="7 5"')+seg(Q[1],Q[3],KP[0],3,'stroke-dasharray="7 5"')+star(Mp,13)+T_(V2(Mp.x+18,Mp.y-14),'M','font-size="16" style="fill:var(--x)"');
+ s+=`<circle cx="${n2(m1.x*20)}" cy="${n2(m1.y*20)}" r="5" fill="${KC[0]}" stroke="#fff" stroke-width="2"/><circle cx="${n2(m2.x*20)}" cy="${n2(m2.y*20)}" r="5" fill="${KP[0]}" stroke="#fff" stroke-width="2"/>`;
+ s+=Q.map((V,i)=>vlab(Q,i)+hd(i,V,KQ[i][0])).join('');$('q6').innerHTML=s;
+ $('f6').innerHTML=`<div><span class="ex">midpoint of diagonal AC is M</span><b class="${k1?'ok':'no'}">${k1?'✓':'✗'}</b></div><div><span class="me">midpoint of diagonal BD is M</span><b class="${k2?'ok':'no'}">${k2?'✓':'✗'}</b></div>`+(k1&&k2&&flat?`<div><span>the vertices lie on one line</span><b class="no">✗</b></div>`:'');
+ if(okk)win($('q6'))}
+drag($('q6'),{move(id,p){const q=gsnap(p),i=+id;if(G6.some((P,j)=>j!=i&&P.x==q.x&&P.y==q.y)||(q.x==G6[i].x&&q.y==G6[i].y))return;G6=G6.slice();G6[i]=q;r6()}});
+r6();
+
+/* ---- practice zone ---- */
+function PZ(){const TF=(t,ok)=>mcQ(t,['True','False'],ok?'True':'False');const A=[],B=[],C=[],D=[],E=[],F=[],G=[];const dg=q=>q+'°';
+ {const ok=Math.random()<.5;A.push(TF(`The sum of the measures of the interior angles of a quadrilateral is ${ok?360:180}°.`,ok))}
+ {const ok=Math.random()<.5;A.push(TF(ok?'In a parallelogram, every two opposite sides are parallel and equal in length.':'In a parallelogram, every two adjacent sides are equal in length.',ok))}
+ {const ok=Math.random()<.5;A.push(TF(ok?'The diagonals of a parallelogram bisect each other.':'The diagonals of every parallelogram are equal in length.',ok))}
+ {const ok=Math.random()<.5;A.push(TF(ok?'Every two consecutive angles in a parallelogram are supplementary.':'Every two consecutive angles in a parallelogram are equal.',ok))}
+ for(let i=0;i<3;i++){const a=rnd(60,120),b=rnd(60,120),c=rnd(50,110);B.push(dg(inQ(`In quadrilateral ABCD: m(∠A) = ${a}°, m(∠B) = ${b}°, m(∠C) = ${c}°. m(∠D) =`,360-a-b-c,'3.5em')))}
+ {const a=rnd(70,110),b=rnd(60,100),r=360-a-b;const x=r%2?null:r/2;B.push(dg(inQ(`In a quadrilateral, two angles are ${a}° and ${b+(r%2)}° and the other two are equal. Each of them =`,(360-a-b-(r%2))/2,'3.5em')))}
+ for(let i=0;i<2;i++){const a=rnd(50,130);C.push(dg(inQ(`ABCD is a parallelogram with m(∠A) = ${a}°. m(∠C) =`,a,'3.5em')))}
+ for(let i=0;i<2;i++){const a=rnd(50,130);C.push(dg(inQ(`ABCD is a parallelogram with m(∠A) = ${a}°. m(∠B) =`,180-a,'3.5em')))}
+ {const p=rnd(3,12),q=rnd(3,12);C.push(inQ(`ABCD is a parallelogram with AB = ${p} cm and BC = ${q} cm. Its perimeter =`,2*(p+q),'3.5em')+' cm')}
+ {const m=rnd(3,12);D.push(inQ(`The diagonals of parallelogram ABCD meet at M. If AM = ${m} cm, then AC =`,2*m,'3.5em')+' cm')}
+ {const m=rnd(4,14)*2;D.push(inQ(`The diagonals of parallelogram ABCD meet at M. If BD = ${m} cm, then MD =`,m/2,'3.5em')+' cm')}
+ {const p=rnd(10,30)*2,q=rnd(3,p/2-1);D.push(inQ(`The perimeter of a parallelogram is ${p} cm and one side is ${q} cm. The adjacent side =`,p/2-q,'3.5em')+' cm')}
+ {const x=rnd(10,30),k=rnd(5,30);E.push(inQ(`In a parallelogram, two opposite angles measure (2x + ${k})° and ${2*x+k}°. x =`,x,'3.5em'))}
+ {const x=rnd(15,30),k=rnd(5,25),j=180-4*x-k;E.push(inQ(`In a parallelogram, two consecutive angles measure (3x + ${k})° and (x + ${j})°. x =`,x,'3.5em'))}
+ {const x=rnd(15,35),r=360-6*x;E.push(inQ(`The angles of a quadrilateral are x°, 2x°, 3x° and ${r}°. x =`,x,'3.5em'))}
+ {const x=rnd(2,9),k=rnd(1,6);E.push(inQ(`In parallelogram ABCD, AB = (3x − ${k}) cm and CD = ${3*x-k} cm. x =`,x,'3.5em'))}
+ {const T=sh([55,70,84,100,115,128]).slice(0,3);F.push(tblQ([['m(∠A)',T.map(dg)],['m(∠B)',T.map(m=>box(180-m))],['m(∠C)',T.map(m=>box(m))],['m(∠D)',T.map(m=>box(180-m))]]))}
+ const W=[()=>{const a=rnd(10,25),b=rnd(6,15);return inQ(`A parallelogram-shaped field has sides ${a} m and ${b} m. A fence around it is`,2*(a+b),'3.5em')+' m long.'},
+  ()=>{const a=rnd(55,80);return dg(inQ(`A folding gate makes parallelograms. One angle is ${a}°. The obtuse angle next to it =`,180-a,'3.5em'))},
+  ()=>{const a=rnd(80,100),b=rnd(70,100),c=rnd(80,110);return dg(inQ(`A tile in the shape of a quadrilateral has three angles ${a}°, ${b}° and ${c}°. The fourth angle =`,360-a-b-c,'3.5em'))},
+  ()=>{const d=rnd(5,15)*2;return inQ(`A parallelogram window frame has a diagonal of ${d} dm. From the centre to the end of this diagonal is`,d/2,'3.5em')+' dm.'}];
+ sh(W).slice(0,3).forEach(f=>G.push(f()));
+ return [['A · True or false?',A],['B · The angle sum',B],['C · Parallelogram angles and sides',C],['D · Diagonals and perimeter',D],['E · Find x',E],['F · Complete the table',F],['G · Real life',G]]}
+/* ======== end lesson ======== */
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.chk');if(b){const q=b.closest('.q'),ins=[...q.querySelectorAll('input')];let ok=true;
+  ins.forEach(i=>{const g=same(i.value,i.dataset.a);i.className=g?'ok':'bad';if(!g)ok=false});
+  const f=q.querySelector('.fb');f.className='fb '+(ok?'ok':'bad');f.textContent=ok?'✓ Correct':'Try again';if(ok)q.dataset.r=1;score(ok,q);mood(ok?'ok':'bad')}
+ const m=e.target.closest('.mc button');if(m){const q=m.closest('.q');if(q.dataset.r)return;const ok=m.dataset.ok==1;m.className=ok?'ok':'bad';const f=q.querySelector('.fb');f.className='fb '+(ok?'ok':'bad');f.textContent=ok?'✓ Correct':'Try again';if(ok)q.dataset.r=1;score(ok,q);mood(ok?'ok':'bad')}
+ setTimeout(check)});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('.q input'))e.target.closest('.q').querySelector('.chk').click()});
+
+/* ---- practice zone: a lesson defines PZ() returning [[heading,[question html,...]],...] ---- */
+if(typeof PZ=='function'){const s=document.createElement('section');s.setAttribute('data-free','');
+ s.innerHTML=`<h2>Practice zone · endless exercises</h2><p class="lead">More exercises like the book's, with new numbers every time. Press <b>New questions</b> for a fresh set. This part never locks.</p><div class="pzbar"><button id="pqN">🔄 New questions</button> <span id="pqS"></span></div><div id="pq"></div><div class="pzbar"><button id="pqN2">🔄 New questions</button></div>`;
+ document.querySelector('main').insertBefore(s,$('buddy'));
+ const cnt=()=>{const q=[...$('pq').querySelectorAll('.q')];$('pqS').textContent=`${q.filter(x=>x.dataset.r).length} / ${q.length} correct this round`};
+ const mk=()=>{$('pq').innerHTML=PZ().map(([h,qs])=>`<h3 class="pzh">${h}</h3>`+qs.join('')).join('');cnt()};
+ $('pq').addEventListener('click',()=>setTimeout(cnt));$('pq').addEventListener('keydown',e=>{if(e.key=='Enter')setTimeout(cnt)});
+ $('pqN').onclick=()=>{mk();mood('idle','Fresh questions! Go for it.')};$('pqN2').onclick=()=>{mk();mood('idle','Fresh questions! Go for it.');$('pq').scrollIntoView({behavior:'smooth'})};mk()}
+/* ---- steps & locks ---- */
+const S=[...document.querySelectorAll('main section')],done=new Set();let cur=0;$('nst').textContent=S.length;
+$('dots').innerHTML=S.map((s,i)=>`<button data-s="${i}" title="${s.querySelector('h2').textContent}">${i+1}</button>`).join('');
+function solved(i){const s=S[i];if(s.hasAttribute('data-free'))return true;const qs=[...s.querySelectorAll('.q')];
+ if(s.hasAttribute('data-drag'))return s.dataset.won==1&&qs.every(q=>q.dataset.r==1);return qs.length>0&&qs.every(q=>q.dataset.r==1)}
+function check(){if(solved(cur))done.add(cur);const ok=done.has(cur);
+ $('next').disabled=!ok;$('next').classList.toggle('go',ok&&!S[cur].hasAttribute('data-free'));$('lock').hidden=ok;$('stars').textContent=done.size;
+ $('bar').style.width=(done.size/S.length*100)+'%';
+ [...$('dots').children].forEach((d,k)=>{const open=k==0||k==cur||done.has(k-1)||done.has(k);d.disabled=!open;d.textContent=open?k+1:'🔒';d.classList.toggle('cur',k==cur);d.classList.toggle('done',done.has(k))});
+ if(cur==S.length-1)$('next').textContent=done.size==S.length?'🏆 All done!':'Next →'}
+function go(i){cur=(i+S.length)%S.length;S.forEach((s,k)=>s.classList.toggle('cur',k==cur));$('stepT').textContent=`Step ${cur+1} of ${S.length}`;$('prev').disabled=cur==0;
+ $('next').textContent='Next →';check();mood('idle');document.querySelector('.steps').scrollIntoView({behavior:'smooth',block:'start'})}
+$('dots').onclick=e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled)go(+b.dataset.s)};
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>{if(done.has(cur)&&cur<S.length-1)go(cur+1)};
+window.__L={check,go,solved,S};
+go(0);window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
