@@ -208,6 +208,14 @@ select.ok{border-color:var(--ok)}select.bad{border-color:var(--bad)}
 </section>
 
 <section>
+<h2>لنستكشف: قاعدة المثلثات (من الكتاب)</h2>
+<p class="lead">فيه قاعدة بتربط الأعداد اللي جوّه المثلثات. استخدم المثلث الأول عشان توصل للقاعدة، وبعدين كمّل المثلثين التانيين. المثلث الأول: تحت ١٢١ و ٣ ، وفوق ٣٦٣.</p>
+<div class="st3" data-v="tri"><span class="hint">العددين اللي تحت بيتضربوا ويطلعوا فوق</span></div>
+<div id="trb"></div>
+<div id="trq"></div><button class="alt" data-new="trq">مثلثات جديدة</button>
+</section>
+
+<section>
 <h2>نشاط ١: الطريقة الشبكية (رقمين × رقم)</h2>
 <p class="lead">اكتب ناتج كل جزء، وبعدين حاصل الضرب.</p>
 <div class="st3" data-v="g1"><span class="hint">كل قطعة أرض ناتج جزء</span></div>
@@ -235,7 +243,14 @@ select.ok{border-color:var(--ok)}select.bad{border-color:var(--bad)}
 </section>
 
 <section>
-<h2>نشاط ٥: صح ولا غلط؟</h2>
+<h2>نشاط ٥: تمارين الكتاب (صفحة ٢٦ و ٢٧)</h2>
+<p class="lead">قدّر حاصل الضرب الأول، وبعدين احسب. مع الأعداد العشرية: ٥٫٧ × ٤ تقريبًا ٦ × ٤ = ٢٤ ، وبالشبكة ٥ × ٤ = ٢٠ و ٠٫٧ × ٤ = ٢٫٨ ، يبقى ٢٢٫٨ وهي قريبة من ٢٤. اكتب الفاصلة نقطة أو فاصلة.</p>
+<div id="bkb"></div>
+<div id="bkq"></div><button class="alt" data-new="bkq">أسئلة جديدة</button>
+</section>
+
+<section>
+<h2>نشاط ٦: صح ولا غلط؟</h2>
 <div class="st3" data-v="tf"><span class="hint">العملة بتتقلب مع كل إجابة</span></div>
 <div id="tf"></div><button class="alt" data-new="tf">أسئلة جديدة</button>
 </section>
@@ -452,6 +467,30 @@ const TF=[()=>[`٣٤ × ٦ = ١٨٠ + ٢٤`,true,''],()=>[`٣٤ × ٦ = ١٨٤`,
 G.tf=()=>{$('tf').innerHTML=pick(TF,6).map(f=>{const [t,o,w]=f();return TFb(t,o,w)}).join('')};
 /* ---------- minute challenge ---------- */
 function chGen(){const t=rnd(0,1);if(t){const a=rnd(1,9)*10,b=rnd(2,9);return {q:`${fmt(a)} × ${A(b)} = ؟`,a:a*b}}const a=rnd(11,30),b=rnd(2,5);return {q:`${A(a)} × ${A(b)} = ؟`,a:a*b}}
+/* ===== book p26-27 ===== */
+const BK='<span class="bk">كتاب</span> ';
+const ID=a=>`<input data-a="${a}" inputmode="decimal" autocomplete="off">`;const r1=x=>Math.round(x*10)/10;
+const TR=(a,b)=>`data-tr="${a},${b}"`;
+$('trb').innerHTML=at3(mcQ(BK+'القاعدة هي:',['نضرب العددين اللي تحت','نجمع العددين اللي تحت','نطرح العددين اللي تحت'],'١٢١ × ٣ = ٣٦٣'),TR(121,3))
+ +Q(BK+'المثلث التاني: ٤٨٢ و ٩ تحت. فوق =',I(4338),TR(482,9))+Q(BK+'المثلث التالت: فوق ٧٧٧ وتحت ٧ و ؟. ؟ =',I(111),TR(111,7));
+function trGen(){const a=rnd(101,499),b=rnd(2,9);return rnd(0,1)?Q(`تحت ${N(a)} و ${N(b)}. فوق =`,I(a*b),TR(a,b)):Q(`فوق ${N(a*b)} وتحت ${N(b)} و ؟. ؟ =`,I(a),TR(a,b))}
+G.trq=()=>{$('trq').innerHTML=trGen()+trGen()};
+function at3(s,o){return s.replace('<div class="q',`<div ${o} class="q`)}
+const B1=[[318,2],[426,3],[512,7],[936,8],[671,9],[384,6]],B2=[[4.9,5],[6.3,7],[3.8,8],[5.7,9],[4.3,6],[4.5,9]];const L6='أبجدهو';
+$('bkb').innerHTML=B1.map(([a,b],i)=>Q(BK+`(١${L6[i]}) ${N(a)} × ${N(b)} =`,I(a*b),TR(a,b))).join('')
+ +B2.map(([a,b],i)=>Q(BK+`(٢${L6[i]}) ${N(a)} × ${N(b)} =`,ID(r1(a*b)),'')).join('')
+ +Q(BK+'(٣) ضعف ١٥٫٥ =',ID(31),'')+Q(BK+'(٤) كيس فيه ١٫٥ كغم رز. ٥ أكياس فيهم',ID(7.5)+' كغم','')
+ +Q(BK+'(٥) مستطيل من مربعات طول ضلع كل واحد ٣٫٢ سم: ٤ مربعات في الطول و ٣ في العرض. الطول =',ID(12.8)+' سم والعرض = '+ID(9.6)+' سم','')
+ +Q(BK+'(٦) بالأرقام ٢ و ٥ و ٧: ؟؟ × ٣ = ؟؟ ، العدد =',I(25)+' والناتج = '+I(75),TR(25,3))+Q(BK+'(٧) بالأرقام ١ و ٥ و ٧: ؟؟ × ٣ = ؟؟؟ ، العدد =',I(57)+' والناتج = '+I(171),TR(57,3))
+ +at3(mcQ(BK+'(٨) ؟ × ؟ = ٧٥٠. كام زوج مختلف من الأعداد الصحيحة؟',[N(8),N(4),N(16)],'١×٧٥٠ ، ٢×٣٧٥ ، ٣×٢٥٠ ، ٥×١٥٠ ، ٦×١٢٥ ، ١٠×٧٥ ، ١٥×٥٠ ، ٢٥×٣٠ (ولو الترتيب فارق يبقوا ١٦)'),'')
+ +Q(BK+'(٩أ) بالأرقام ٤ و ٦ و ٨ في ؟؟ × ؟: أكبر ناتج =',I(512),TR(64,8))+Q(BK+'(٩ب) أصغر ناتج =',I(272),TR(68,4))
+ +at3(mcQ(BK+'(١٠) أ ب ب × أ = ج د د (كل حرف رقم مختلف):',['٢٣٣ × ٢ = ٤٦٦','٢٤٤ × ٢ = ٤٨٨','٣١١ × ٣ = ٩٣٣'],'وفيه حل تاني كمان: ٣٢٢ × ٣ = ٩٦٦. في الاختيارين التانيين ب و د نفس الرقم أو ج و أ'),TR(233,2));
+function bkGen(){const t=rnd(0,2);if(t==0){const a=rnd(101,999),b=rnd(2,9);return Q(`${N(a)} × ${N(b)} =`,I(a*b),TR(a,b))}
+ if(t==1){const a=r1(rnd(11,99)/10),b=rnd(2,9);return Q(`${N(a)} × ${N(b)} =`,ID(r1(a*b)),'')}const a=r1(rnd(11,99)/10);return Q(`ضعف ${N(a)} =`,ID(r1(2*a)),'')}
+G.bkq=()=>{$('bkq').innerHTML=Array.from({length:4},bkGen).join('')};
+const normD=i=>{if(!i)return;const v=i.value.trim();if(/^[0-9٠-٩]+[,،][0-9٠-٩]+$/.test(v))i.value=v.replace(/[,،]/,'.')};
+document.addEventListener('click',e=>{const b=e.target.closest('.chk,#chB');if(b)(b.id=='chB'?[$('chI')]:b.parentNode.querySelectorAll('input')).forEach(normD)},true);
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName=='INPUT')normD(e.target)},true);
 
 /* ===== 3-2: 3D scenes ===== */
 if(E3.ok){
@@ -501,6 +540,15 @@ function stoneView(name,box0){E3.view(name,()=>{const v=V({fit:[9,3.8],tgt:[0,.6
  v.onFocus=q=>{if(q!==cur&&q.dataset.s)show(q)};v.onShow=()=>show($(box0).querySelector('.q[data-s]'));
  v.onAns=(ok,q)=>{if(!ok||!q.dataset.s)return;if(q!==cur)show(q);hOf(q).forEach(i=>S.reveal(i));setTimeout(()=>S.run(0,()=>v.burst(S.pos(S.n-1).setY(1.6),26)),400)};return v})}
 stoneView('g2','g2q');
+/* ===== explore triangles: the two bottom numbers multiply into the top ===== */
+E3.view('tri',()=>{const v=V({fit:[6,4.4],tgt:[0,1.7,0],pad:5,el:.15,az:-.15,sway:.05});const fl=box(8,.06,6,'#eceff1');fl.position.y=-.005;fl.receiveShadow=true;v.root.add(fl);const g=new T.Group();v.root.add(g);let gen=0;
+ function show(q,s){const [a,b]=q.dataset.tr.split(',').map(Number);const k=++gen;clear(g);
+  const pr=new T.Mesh(new T.CylinderGeometry(0,2.6,.5,3),std('#9ad3d8',{roughness:.5}));pr.rotation.x=Math.PI/2;pr.rotation.y=Math.PI;pr.position.set(0,1.75,-.3);pr.rotation.z=0;g.add(pr);
+  const ta=tile(AD(a),'#0b6fa8',{w:1.5,h:.7,d:.25,fg:'#fff'});ta.position.set(.95,.75,.2);const tb=tile(AD(b),'#e8194b',{w:1.1,h:.7,d:.25,fg:'#fff'});tb.position.set(-.95,.75,.2);g.add(ta,tb);
+  const tt=tile(s?AD(a*b):'؟',s?'#1e8e3e':'#90a4ae',{w:1.7,h:.7,d:.25,fg:'#fff'});tt.position.set(0,2.2,.2);g.add(tt);
+  if(s){[ta,tb].forEach((t,i)=>{tw(t.position,{y:1.4,x:0},500,'io',()=>tw(t.position,{y:.75,x:i?-.95:.95},500,'bo'),i*120)});setTimeout(()=>{if(k===gen)v.burst(V3(0,2.4,0),18)},700)}
+  const l=label(s?AD(a)+' × '+AD(b)+' = '+AD(a*b):'القاعدة؟',{h:.38,color:'#5b2a8c',...WB});l.position.set(0,3.5,-.4);g.add(l);E3.kick()}
+ v.onShow=()=>{const q=document.querySelector('#trb .q[data-tr]');if(q)show(q,false)};v.onFocus=q=>{if(q.dataset.tr)show(q,solved(q))};v.onAns=(ok,q)=>{if(ok&&q.dataset.tr)show(q,true)};return v});
 /* ===== true/false coin ===== */
 E3.view('tf',()=>{const v=V({fit:[5.5,4.2],tgt:[0,1.9,0],pad:3,el:.18,az:-.2,sway:.1});const ft=(t,bg)=>std('#ffffff',{map:E3.faceTex(t,bg,'#fff',{w:256,h:256,fs:170}),metalness:.3,roughness:.3});
  const body=new T.Mesh(new T.CylinderGeometry(1.45,1.45,.26,64),std('#c98a00',{metalness:.6,roughness:.3}));body.rotation.x=Math.PI/2;body.castShadow=true;
