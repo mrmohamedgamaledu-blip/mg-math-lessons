@@ -175,6 +175,10 @@ select.ok{border-color:var(--ok)}select.bad{border-color:var(--bad)}
 .g8{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:420px;margin:8px auto;direction:rtl}
 .g8 span{border:1px solid var(--line);border-radius:6px;text-align:center;padding:4px 0;font-weight:700;font-size:14px}
 .g8 span.on{background:#ffd54f;color:#10202e}
+.gt{border-collapse:collapse;margin:8px auto;direction:rtl}
+.gt td{border:2px solid #2b6ca3;width:44px;height:38px;text-align:center;font-weight:800;font-size:18px;background:#e3f1e6;padding:0}
+.gt td.h{background:#f6d2c7}
+.gt td input{width:40px;height:32px;text-align:center;font-size:17px;border:0;background:#fff;border-radius:6px;padding:0}
 
 </style>
 </head>
@@ -241,7 +245,21 @@ select.ok{border-color:var(--ok)}select.bad{border-color:var(--bad)}
 </section>
 
 <section>
-<h2>نشاط ٥: صح ولا غلط؟</h2>
+<h2>نشاط ٥: قفل عمر وشبكات الضرب (من الكتاب)</h2>
+<p class="lead">عمر عايز يوصل للرقم السري اللي بيفتح قفل صندوق كنز تاني. مفاتيحه: مجموع الرقمين الأول والتاني من مضاعفات ٦، والفرق بينهم ٦، ومجموع الرقمين التالت والرابع هو نفس مجموع الأول والتاني، والرقم الأول أصغر الأرقام الأربعة، والتالت والرابع متشابهين، ومفيش أصفار.</p>
+<div class="st3" data-v="gr"><span class="hint">الشبكة بتتملي بنواتج الضرب</span></div>
+<div id="gdb"></div>
+<div id="gdq"></div><button class="alt" data-new="gdq">شبكات جديدة</button>
+</section>
+
+<section>
+<h2>نشاط ٦: قارن واكتشف (من الكتاب)</h2>
+<div id="cmb"></div>
+<div id="cmq"></div><button class="alt" data-new="cmq">أسئلة جديدة</button>
+</section>
+
+<section>
+<h2>نشاط ٧: صح ولا غلط؟</h2>
 <div class="st3" data-v="tf"><span class="hint">العملة بتتقلب مع كل إجابة</span></div>
 <div id="tf"></div><button class="alt" data-new="tf">أسئلة جديدة</button>
 </section>
@@ -465,6 +483,29 @@ const TF=[()=>[`٧ × ٣ ÷ ٣ = ٧`,true,''],()=>[`معكوس ×٥ هو +٥`,fa
 G.tf=()=>{$('tf').innerHTML=pick(TF,6).map(f=>{const [t,o,w]=f();return TFb(t,o,w)}).join('')};
 /* ---------- minute challenge ---------- */
 function chGen(){const a=rnd(2,12),b=rnd(2,10);return rnd(0,1)?{q:`${A(a)} × ${A(b)} = ؟`,a:a*b}:{q:`${A(a*b)} ÷ ${A(b)} = ؟`,a:a}}
+/* ===== book p24-25: Omar's lock, multiplication grids, compare ===== */
+const GD=(c,r)=>`data-gd="${c.join(',')}|${r.join(',')}"`;
+/* grid table: header row right to left like the book; given = set of 'r,c' cells shown; hidden headers become inputs */
+function GT(c,r,{hc=[],hr=[],given=[]}={}){const cell=(v,h)=>`<td class="${h?'h':''}">${v}</td>`;
+ let s='<table class="gt"><tr>'+cell('×',1)+c.map((x,j)=>hc.includes(j)?`<td class="h">${I(x)}</td>`:cell(N(x),1)).join('')+'</tr>';
+ r.forEach((y,i)=>{s+='<tr>'+(hr.includes(i)?`<td class="h">${I(y)}</td>`:cell(N(y),1))+c.map((x,j)=>given.some(([a,b])=>a==i&&b==j)?cell(N(x*y)):`<td>${I(x*y)}</td>`).join('')+'</tr>'});return s+'</table>'}
+const GA=[[3,7,9,4,2],[5,6,3,8,4]],GB=[[3,5,7,6,10],[3,5,7,6,10]],GC=[[4,7,9,8,3],[3,4,6,8,9]],GDd=[[4,6,8,7,5],[9,3,7,4,2]];
+$('gdb').innerHTML=Q(BK+'(٢) الرقم السري لقفل عمر =',I(3966),'data-lk2="1"')
+ +Q(BK+'(٣أ) كمّل الشبكة:',GT(...GA,{hr:[1,2,3,4],given:[[1,4],[2,4],[3,4],[4,4]]}),GD(...GA))
+ +Q(BK+'(٣ب) كمّل الشبكة:',GT(...GB,{hc:[1,2,3],hr:[0,1,2,4],given:[[0,0],[1,1],[2,2],[3,3],[4,4]]}),GD(...GB))
+ +Q(BK+'(٣ج) كمّل الشبكة:',GT(...GC),GD(...GC))
+ +Q(BK+'(٣د) كمّل الشبكة:',GT(...GDd,{hr:[0,1,2,3,4],given:[[0,4],[1,3],[2,2],[3,1],[4,0]]}),GD(...GDd));
+function gdGen(){const c=shuf([2,3,4,5,6,7,8,9]).slice(0,3),r=shuf([2,3,4,5,6,7,8,9]).slice(0,3);const t=rnd(0,1);
+ return Q('كمّل الشبكة:',t?GT(c,r):GT(c,r,{hr:[0,1,2],given:[[0,0],[1,1],[2,2]]}),GD(c,r))}
+G.gdq=()=>{$('gdq').innerHTML=gdGen()+gdGen()};
+const CW=['أكبر من','أصغر من','يساوي'];const cmp=(a,b)=>a>b?0:a<b?1:2;
+const CMQ=(x,y,l)=>{const i=cmp(x[0]*x[1],y[0]*y[1]);return mcQ(BK+`(٤${l}) ${N(x[0])} × ${N(x[1])} ..... ${N(y[0])} × ${N(y[1])}`,[CW[i],...CW.filter((_,k)=>k!=i)],`${N(x[0]*x[1])} و ${N(y[0]*y[1])}`)};
+$('cmb').innerHTML=CMQ([3,8],[5,5],'أ')+CMQ([6,4],[4,6],'ب')+CMQ([7,8],[6,9],'ج')+CMQ([4,4],[2,8],'د')
+ +mcQ(BK+'(٥) مضاعفات ٧ في الشبكة (٢٧ لـ ٣٠ ، ٣٧ لـ ٤٠ ، ٤٧ لـ ٥٠ ، ٥٧ لـ ٦٠):',['٢٨ و ٤٩','٢٨ و ٣٨ و ٤٩','٢٧ و ٤٧ و ٥٧'],'٧ × ٤ = ٢٨ و ٧ × ٧ = ٤٩')
+ +mcQ(BK+'(٦) البطاقات من ٠ لـ ٩ ، كل بطاقة مرة واحدة، تعمل ٥ أعداد من رقمين كلها من مضاعفات ٣:',['١٢ ، ٣٠ ، ٤٥ ، ٦٩ ، ٧٨','١٢ ، ٣٤ ، ٥٦ ، ٧٨ ، ٩٠','١٥ ، ٢٧ ، ٣٩ ، ٤٨ ، ٦٠'],'فيه حلول تانية كمان، المهم مجموع رقمي كل عدد يتقسم على ٣')
+ +Q(BK+'(٦) اتحقق: ٦٩ ÷ ٣ =',I(23),'');
+function cmGen(){const x=[rnd(2,9),rnd(2,9)],y=[rnd(2,9),rnd(2,9)];const i=cmp(x[0]*x[1],y[0]*y[1]);return mcQ(`${N(x[0])} × ${N(x[1])} ..... ${N(y[0])} × ${N(y[1])}`,[CW[i],...CW.filter((_,k)=>k!=i)],`${N(x[0]*x[1])} و ${N(y[0]*y[1])}`)}
+G.cmq=()=>{$('cmq').innerHTML=Array.from({length:4},cmGen).join('')};
 
 /* ===== 3-1: 3D scenes ===== */
 if(E3.ok){
@@ -515,6 +556,17 @@ E3.view('cir',()=>{const v=V({fit:[7,6],tgt:[0,0,0],pad:6,el:.9,az:-.2});const g
 E3.view('lk',()=>{const v=V({fit:[8,3.8],tgt:[0,.6,0],pad:6,el:.42,az:-.26,sway:.08});const S=Stones(v,{hideD:1,sp:2.2});const R={3:[0],0:[3],1:[1,2],9:[0,1,2,3]};
  v.onShow=()=>{S.set([4,2,2,8],[0,1,2,3]);S.showD(false);document.querySelectorAll('#lkq .q').forEach(q=>{if(solved(q))R[q.dataset.k].forEach(i=>S.reveal(i))})};
  v.onAns=(ok,q)=>{if(!ok||!q.dataset.k)return;R[q.dataset.k].forEach(i=>S.reveal(i));if(q.dataset.k=='9')setTimeout(()=>S.run(0,()=>v.burst(V3(0,2,0),60)),500)};return v});
+/* ===== multiplication grid: tiles rise with the products ===== */
+E3.view('gr',()=>{const v=V({fit:[6,4.2],tgt:[0,.8,0],pad:5,el:.6,az:-.1,sway:.05});const fl=box(8,.06,6,'#eceff1');fl.position.y=-.005;fl.receiveShadow=true;v.root.add(fl);const g=new T.Group();v.root.add(g);let gen=0;
+ function show(q,s){const [c,r]=q.dataset.gd.split('|').map(x=>x.split(',').map(Number));const k=++gen;clear(g);const n=c.length,m=r.length,sp=Math.min(1.05,6/(n+1)),mx=Math.max(...c)*Math.max(...r);
+  const X=j=>((n-1)/2-j)*sp,Z=i=>(i-(m-1)/2)*sp;
+  const corner=tile('×','#f6d2c7',{w:sp*.9,h:sp*.9,d:.15,fg:'#263238'});corner.rotation.x=-Math.PI/2;corner.position.set(X(-1),.08,Z(-1));g.add(corner);
+  c.forEach((x,j)=>{const t=tile(AD(x),'#f6a68c',{w:sp*.9,h:sp*.9,d:.15,fg:'#263238'});t.rotation.x=-Math.PI/2;t.position.set(X(j),.08,Z(-1));g.add(t)});
+  r.forEach((y,i)=>{const t=tile(AD(y),'#f6a68c',{w:sp*.9,h:sp*.9,d:.15,fg:'#263238'});t.rotation.x=-Math.PI/2;t.position.set(X(-1),.08,Z(i));g.add(t);
+   c.forEach((x,j)=>{const p=x*y,H=.1+1.6*p/mx;const b=box(sp*.8,H,sp*.8,s?PAL[(i+j)%8]:'#cfd8dc');b.position.set(X(j),H/2,Z(i));b.scale.y=.01;b.position.y=0;b.castShadow=true;g.add(b);
+    tw(b.scale,{y:1},450,'bo',null,(i*n+j)*25);tw(b.position,{y:H/2},450,'bo',null,(i*n+j)*25);if(s){const l=label(AD(p),{h:.26,color:'#263238',...WB});l.position.set(X(j),H+.22,Z(i));g.add(l)}})});
+  if(s)setTimeout(()=>{if(k===gen)v.burst(V3(0,1.5,0),20)},n*m*25+500);E3.kick()}
+ v.onShow=()=>{const q=document.querySelector('.q[data-gd]');if(q)show(q,false)};v.onFocus=q=>{if(q.dataset.gd)show(q,solved(q))};v.onAns=(ok,q)=>{if(ok&&q.dataset.gd)show(q,true)};return v});
 /* ===== true/false coin ===== */
 E3.view('tf',()=>{const v=V({fit:[5.5,4.2],tgt:[0,1.9,0],pad:3,el:.18,az:-.2,sway:.1});const ft=(t,bg)=>std('#ffffff',{map:E3.faceTex(t,bg,'#fff',{w:256,h:256,fs:170}),metalness:.3,roughness:.3});
  const body=new T.Mesh(new T.CylinderGeometry(1.45,1.45,.26,64),std('#c98a00',{metalness:.6,roughness:.3}));body.rotation.x=Math.PI/2;body.castShadow=true;
