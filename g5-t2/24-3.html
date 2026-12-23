@@ -235,8 +235,16 @@ footer{padding:24px 0 40px;font-size:14px;opacity:.75}
 {
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s).replace(/\d/g,d=>AR[d]);
-const fmt=n=>{const neg=n<0;let s=String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');return ar((neg?'-':'')+s).replace('.','٫')};
+const fmt=n=>{const neg=n<0;let s=String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');return ar((neg?'-':'')+s).replace('.','٫')};
 const N=n=>`<span class="n">${fmt(n)}</span>`;
+
+/* digit groups: a plain space between Arabic-Indic digit groups is a bidi neutral, so in right-to-left text the groups swap
+   (٩٥٠ ٣٠٢ shows as ٣٠٢ ٩٥٠). A no-break space keeps the number as one unit, in order, and never wraps. */
+const GS1=/[٠-٩0-9] [٠-٩0-9]{3}(?![٠-٩0-9])/,GSg=/([٠-٩0-9]) (?=[٠-٩0-9]{3}(?![٠-٩0-9]))/g;
+function fixG(n){if(n.nodeType==3){if(GS1.test(n.data))n.data=n.data.replace(GSg,'$1\u00a0');return}
+ if(n.nodeType!=1||/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.nodeName))return;for(const c of n.childNodes)fixG(c)}
+new MutationObserver(ms=>{for(const m of ms){if(m.type=='characterData')fixG(m.target);else m.addedNodes.forEach(fixG)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+if(document.body)fixG(document.body);document.addEventListener('DOMContentLoaded',()=>fixG(document.body));
 const parse=v=>{v=String(v).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[\s,٬]/g,'').replace('٫','.').replace('−','-');return v===''?NaN:Number(v)};
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
