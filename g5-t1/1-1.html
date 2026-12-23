@@ -569,7 +569,7 @@ function W(n){if(n==0)return 'صفر';const t=Math.floor(n/1000),u=n%1000;let tp
 const okW=n=>{const t=Math.floor(n/1000);return !(t>100&&[1,2].includes(t%100))};
 function rnum(lo=100000,hi=999999,zeros=0){let n;do{n=rnd(lo,hi);for(let z=0;z<zeros;z++){const p=rnd(0,4);n-=dg(n,p)*10**p}}while(!okW(n)||n<lo);return n}
 /* ---------- place-value table ---------- */
-function pvt(n,hl=-1,cols=6){let h='',d='';for(let p=cols-1;p>=0;p--){h+=`<th style="background:${PC[p]}">${PS[p]}</th>`;const v=n>=10**p||p==0?dg(n,p):'';d+=`<td class="${p==hl?'hl':''}" style="${p==hl?`--c:${PC[p]}`:''}">${v===''?'':A(v)}</td>`}
+function pvt(n,hl=-1,cols=6){let h='',d='';for(let p=0;p<cols;p++){/* first column is the rightmost one in RTL: ones on the right, as the number is written */h+=`<th style="background:${PC[p]}">${PS[p]}</th>`;const v=n>=10**p||p==0?dg(n,p):'';d+=`<td class="${p==hl?'hl':''}" style="${p==hl?`--c:${PC[p]}`:''}">${v===''?'':A(v)}</td>`}
  return `<table class="dt pvt"><thead><tr>${h}</tr></thead><tbody><tr>${d}</tr></tbody></table>`}
 /* ---------- HERO: 3D place-value towers ---------- */
 let HD=[2,0,3,0,5,9],ry=-28,drag=null;
