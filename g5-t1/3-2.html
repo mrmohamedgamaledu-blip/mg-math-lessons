@@ -452,13 +452,13 @@ function vGen(){const t=rnd(0,2),a=rnd(12,98),b=rnd(3,9);
  return mcQ(`حاصل ضرب ${N(a)} × ${N(b)} =`,[N(a*b),N(a*b+b),N(a*b-10)],sp(a).map(x=>A(x)+' × '+A(b)+' = '+A(x*b)).join(' ، '))}
 G.vq=()=>{$('vq').innerHTML=Array.from({length:4},vGen).join('')};
 /* ---------- grid 2d x 1d ---------- */
-function g1(a,b){const ps=sp(a);return Q(`${N(a)} × ${N(b)}: `+ps.map(p=>`${N(p)} × ${N(b)} = ${I(p*b)}`).join(' &nbsp; ')+' &nbsp; حاصل الضرب =',I(a*b),GA(a,b))}
+function g1(a,b){const ps=sp(a);return Q(`${N(a)} × ${N(b)}: `+ps.slice().reverse().map(p=>`${N(p)} × ${N(b)} = ${I(p*b)}`).join(' &nbsp; ')+' &nbsp; حاصل الضرب =',I(a*b),GA(a,b))}
 G.g1q=()=>{$('g1q').innerHTML=g1(34,6)+Array.from({length:4},()=>{let a;do{a=rnd(12,98)}while(a%10==0);return g1(a,rnd(3,9))}).join('')};
 /* ---------- 3d x 1d ---------- */
 function g2(a,b){const ps=sp(a),pr=ps.map(p=>p*b),cum=pr.map((_,i)=>pr.slice(0,i+1).reduce((x,y)=>x+y,0));return Q(`${N(a)} × ${N(b)} = `+pr.map(()=>'').join('')+ps.map(p=>`(${N(p)} × ${N(b)})`).join(' + ')+' =',I(a*b),`data-s="${cum}" data-h="${cum.length-1}" ${GA(a,b)}`)}
 G.g2q=()=>{$('g2q').innerHTML=Array.from({length:5},()=>{let a;do{a=rnd(112,989)}while(a%10==0||Math.floor(a/10)%10==0);return g2(a,rnd(3,9))}).join('')};
 /* ---------- 2d x 2d ---------- */
-function g3(a,b){const [at,ao]=[Math.floor(a/10)*10,a%10],[bt,bo]=[Math.floor(b/10)*10,b%10];return Q(`${N(a)} × ${N(b)}:<br>${N(at)} × ${N(bt)} = ${I(at*bt)} &nbsp; ${N(at)} × ${N(bo)} = ${I(at*bo)}<br>${N(ao)} × ${N(bt)} = ${I(ao*bt)} &nbsp; ${N(ao)} × ${N(bo)} = ${I(ao*bo)}<br>حاصل الضرب =`,I(a*b),GA(a,b))}
+function g3(a,b){const [at,ao]=[Math.floor(a/10)*10,a%10],[bt,bo]=[Math.floor(b/10)*10,b%10];return Q(`${N(a)} × ${N(b)}:<br>${N(ao)} × ${N(bt)} = ${I(ao*bt)} &nbsp; ${N(at)} × ${N(bt)} = ${I(at*bt)}<br>${N(ao)} × ${N(bo)} = ${I(ao*bo)} &nbsp; ${N(at)} × ${N(bo)} = ${I(at*bo)}<br>حاصل الضرب =`,I(a*b),GA(a,b))}
 const r2=()=>{let x;do{x=rnd(12,49)}while(x%10==0);return x};
 G.g3q=()=>{$('g3q').innerHTML=g3(23,14)+Array.from({length:3},()=>g3(r2(),r2())).join('')};
 /* ---------- word problems ---------- */
@@ -527,10 +527,10 @@ function Stones(v,o={}){const g=new T.Group();v.root.add(g);const arcs=new T.Gro
  return {g,set,reveal,run,hopTo,pos,showD(on){arcs.children.forEach(l=>l.visible=on);E3.kick()},get n(){return vals.length}}}
 /* ===== area model ===== */
 function Area(v){const g=new T.Group();v.root.add(g);const tot=label('',{h:.6,color:'#1e8e3e',...WB});v.root.add(tot);
- function set(a,b,go){while(g.children.length)g.remove(g.children[0]);tot.visible=false;const pa=sp(a),pb=b>=10?sp(b):[b];const W=7,D=4.6,sa=W/a,sb=D/b;let x=W/2,k=0;
-  pa.forEach((p,i)=>{const w=p*sa;let z=-D/2;pb.forEach((q,j)=>{const d=q*sb;const c=PAL[(k++)%8];const m=box(Math.max(.05,w-.06),.35,Math.max(.05,d-.06),c);m.position.set(x-w/2,.18,z+d/2);g.add(m);
-    const l=label(AD(p)+'×'+AD(q)+(go?' = '+AD(p*q):''),{h:Math.min(.5,.25+w*.06),color:'#10202e',...WB});l.position.set(x-w/2,.9+(k%2)*.35,z+d/2);g.add(l);if(go){m.scale.y=.01;tw(m.scale,{y:1},500,'b',null,k*220)}z+=d});
-   const tl=label(AD(p),{h:.45,color:'#5b2a8c',...WB});tl.position.set(x-w/2,.3,-D/2-.6);g.add(tl);x-=w});
+ function set(a,b,go){while(g.children.length)g.remove(g.children[0]);tot.visible=false;const pa=sp(a),pb=b>=10?sp(b):[b];const W=7,D=4.6,sa=W/a,sb=D/b;let x=-W/2,k=0;
+  pa.forEach((p,i)=>{const w=p*sa;let z=-D/2;pb.forEach((q,j)=>{const d=q*sb;const c=PAL[(k++)%8];const m=box(Math.max(.05,w-.06),.35,Math.max(.05,d-.06),c);m.position.set(x+w/2,.18,z+d/2);g.add(m);
+    const l=label(AD(p)+'×'+AD(q)+(go?' = '+AD(p*q):''),{h:Math.min(.5,.25+w*.06),color:'#10202e',...WB});l.position.set(x+w/2,.9+(k%2)*.35,z+d/2);g.add(l);if(go){m.scale.y=.01;tw(m.scale,{y:1},500,'b',null,k*220)}z+=d});
+   const tl=label(AD(p),{h:.45,color:'#5b2a8c',...WB});tl.position.set(x+w/2,.3,-D/2-.6);g.add(tl);x+=w});
   pb.forEach((q,j)=>{const z=-D/2+pb.slice(0,j).reduce((s,y)=>s+y*sb,0)+q*sb/2;const l=label(AD(q),{h:.45,color:'#5b2a8c',...WB});l.position.set(W/2+.6,.3,z);g.add(l)});
   if(go){setTimeout(()=>{tot.visible=true;setLabel(tot,AD(a)+' × '+AD(b)+' = '+AD(a*b),{h:.6,color:'#1e8e3e',...WB});tot.position.set(0,2.4,0);v.burst(V3(0,1.5,0),30)},k*220+500)}E3.kick()}
  return {set}}
